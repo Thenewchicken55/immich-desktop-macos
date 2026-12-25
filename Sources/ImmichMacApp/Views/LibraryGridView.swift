@@ -345,12 +345,12 @@ struct LibraryGridView: View {
         }
       }
       .animation(ImmichMotion.Curves.structuralMedium, value: appState.timelineViewMode)
-      .onChange(of: appState.isMultiSelectMode) { _, isEnabled in
+      .onChange(of: appState.isMultiSelectMode) { isEnabled in
         if !isEnabled {
           dragSelectionState = nil
         }
       }
-      .onChange(of: appState.timelineViewMode) { previousMode, newMode in
+      .onChange(of: appState.timelineViewMode) { newMode in
         guard isLibraryTimeline else { return }
         if let targetID = pendingZoomScrollTargetID {
           pendingZoomScrollTargetID = nil
@@ -361,19 +361,19 @@ struct LibraryGridView: View {
           }
           return
         }
-        guard previousMode != .allPhotos, newMode == .allPhotos else { return }
+        guard newMode == .allPhotos else { return }
         pendingTimelineScrollToTop = true
         DispatchQueue.main.async {
           isKeyboardFocused = true
         }
       }
-      .onChange(of: appState.selectedItemID) { _, newID in
+      .onChange(of: appState.selectedItemID) { newID in
         guard newID != nil, !appState.isViewingPhoto else { return }
         DispatchQueue.main.async {
           isKeyboardFocused = true
         }
       }
-      .onChange(of: keyboardScrollTargetID) { _, targetID in
+      .onChange(of: keyboardScrollTargetID) { targetID in
         guard let targetID else { return }
         withAnimation(ImmichMotion.Curves.structuralQuick) {
           proxy.scrollTo(targetID, anchor: .center)
@@ -422,7 +422,7 @@ struct LibraryGridView: View {
     content
       .focusable()
       .focused($isKeyboardFocused)
-      .focusEffectDisabled()
+      .focusEffectDisabledCompat()
       .overlay { scrubSelectionOverlay }
       .coordinateSpace(name: photoGridCoordinateSpace)
       .onTapGesture {
@@ -434,14 +434,28 @@ struct LibraryGridView: View {
         heroItemFrames = frames
         onHeroFramesChanged(frames)
       }
-      .onKeyPress(.leftArrow) { moveSelection(by: -1, shouldScrollIntoView: true); return .handled }
-      .onKeyPress(.rightArrow) { moveSelection(by: 1, shouldScrollIntoView: true); return .handled }
-      .onKeyPress(.upArrow) { moveSelectionVertically(.up, shouldScrollIntoView: true); return .handled }
-      .onKeyPress(.downArrow) { moveSelectionVertically(.down, shouldScrollIntoView: true); return .handled }
-      .onKeyPress(.return) {
-        guard !appState.isViewingPhoto else { return .ignored }
-        openSelected()
-        return .handled
+      .onKeyDownMonitor(isActive: isKeyboardFocused) { event in
+        guard event.type == .keyDown else { return false }
+        switch event.keyCode {
+        case 123: // leftArrow
+          moveSelection(by: -1, shouldScrollIntoView: true)
+          return true
+        case 124: // rightArrow
+          moveSelection(by: 1, shouldScrollIntoView: true)
+          return true
+        case 126: // upArrow
+          moveSelectionVertically(.up, shouldScrollIntoView: true)
+          return true
+        case 125: // downArrow
+          moveSelectionVertically(.down, shouldScrollIntoView: true)
+          return true
+        case 36, 76: // return / enter
+          guard !appState.isViewingPhoto else { return false }
+          openSelected()
+          return true
+        default:
+          return false
+        }
       }
       .dropDestination(for: URL.self) { urls, _ in
         appState.importFiles(urls)
@@ -1046,11 +1060,13 @@ struct PhotoGridCell: View {
     })
     .simultaneousGesture(TapGesture(count: 2).onEnded {
       if !isMultiSelectMode {
-        onOpen(
-          item,
-          .zero,
-          thumbnailStore.cachedImage(for: item, context: context, size: .thumbnail)
-        )
+        Task { @MainActor in
+          onOpen(
+            item,
+            .zero,
+            thumbnailStore.cachedImage(for: item, context: context, size: .thumbnail)
+          )
+        }
       }
     })
   }

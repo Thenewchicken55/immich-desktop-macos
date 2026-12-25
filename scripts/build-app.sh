@@ -299,7 +299,7 @@ ${ICON_PLIST_ENTRY}
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.photography</string>
   <key>LSMinimumSystemVersion</key>
-  <string>14.0</string>
+  <string>13.0</string>
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>NSPrincipalClass</key>

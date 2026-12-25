@@ -107,7 +107,7 @@ private func copyFileContents(from fileURL: URL, to handle: FileHandle) throws {
 }
 
 private enum ISO8601FractionalSecondsFormatter {
-  private nonisolated(unsafe) static let formatter: ISO8601DateFormatter = {
+  private static let formatter: ISO8601DateFormatter = {
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
     return formatter
@@ -1624,12 +1624,12 @@ private enum TimelineBucketMapper {
     "yyyy-MM-dd'T'HH:mm:ss",
     "yyyy-MM-dd"
   ]
-  private nonisolated(unsafe) static let iso8601WithFractionalSeconds: ISO8601DateFormatter = {
+  private static let iso8601WithFractionalSeconds: ISO8601DateFormatter = {
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
     return formatter
   }()
-  private nonisolated(unsafe) static let iso8601WithoutFractionalSeconds: ISO8601DateFormatter = {
+  private static let iso8601WithoutFractionalSeconds: ISO8601DateFormatter = {
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime]
     return formatter

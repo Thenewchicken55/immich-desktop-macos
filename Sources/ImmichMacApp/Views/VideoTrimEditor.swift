@@ -71,7 +71,7 @@ struct VideoTrimEditor: View {
           ProgressView("Loading video…")
             .frame(maxWidth: .infinity, minHeight: 220)
         } else {
-          ContentUnavailableView("Video unavailable", systemImage: "video.slash")
+          CompatContentUnavailableView("Video unavailable", systemImage: "video.slash")
             .frame(maxWidth: .infinity, minHeight: 220)
         }
       }

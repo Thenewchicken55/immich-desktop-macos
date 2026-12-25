@@ -62,14 +62,14 @@ struct AssetInfoInspector: View {
       captureDateError = nil
       await loadDetail()
     }
-    .onChange(of: appState.showTagEditorSheet) { _, isPresented in
+    .onChange(of: appState.showTagEditorSheet) { isPresented in
       guard !isPresented else { return }
       Task { await loadDetail() }
     }
-    .onChange(of: captionText) { _, _ in
+    .onChange(of: captionText) { _ in
       captionError = nil
     }
-    .onChange(of: captureDate) { _, _ in
+    .onChange(of: captureDate) { _ in
       captureDateError = nil
     }
     .sheet(isPresented: $showsLocationEditor) {
@@ -357,14 +357,9 @@ struct AssetInfoInspector: View {
       }
 
       if let lat, let lon {
-        Map(initialPosition: .region(MKCoordinateRegion(
-          center: CLLocationCoordinate2D(latitude: lat, longitude: lon),
-          span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-        ))) {
-          Marker("", coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon))
-        }
-        .frame(height: 150)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        CompatPinMapView(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon))
+          .frame(height: 150)
+          .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
       } else {
         Text("No location information")
           .font(.subheadline)

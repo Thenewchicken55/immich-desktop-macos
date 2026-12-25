@@ -432,7 +432,7 @@ struct MapBrowserView: View {
       }
       rebuildPlaceGroups()
     }
-    .onChange(of: appState.mapMarkers) { _, markers in
+    .onChange(of: appState.mapMarkers) { markers in
       rebuildPlaceGroups()
       guard !markers.isEmpty else { return }
       if !hasPositionedCamera {
@@ -440,14 +440,14 @@ struct MapBrowserView: View {
         focus(on: displayMarkers.isEmpty ? aggregatedMarkers : displayMarkers)
       }
     }
-    .onChange(of: searchText) { _, _ in
+    .onChange(of: searchText) { _ in
       selectionError = nil
       rebuildPlaceGroups()
       let markers = displayMarkers
       guard !markers.isEmpty else { return }
       focus(on: markers)
     }
-    .onChange(of: displayMode) { _, mode in
+    .onChange(of: displayMode) { mode in
       if mode == .grid {
         isShowingLocationGallery = false
       }
@@ -506,7 +506,7 @@ struct MapBrowserView: View {
           .controlSize(.large)
           .tint(.white)
       } else if appState.mapMarkers.isEmpty {
-        ContentUnavailableView(
+        CompatContentUnavailableView(
           "No places yet",
           systemImage: "map",
           description: Text(loadError ?? "Photos and videos with location data will appear here.")
@@ -523,7 +523,7 @@ struct MapBrowserView: View {
           onZoomMarkers: handleMarkerZoom
         )
         .overlay {
-          ContentUnavailableView(
+          CompatContentUnavailableView(
             "No Matching Places",
             systemImage: "magnifyingglass",
             description: Text("Try a different city, state, or country.")
@@ -555,14 +555,14 @@ struct MapBrowserView: View {
         .tint(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     } else if appState.mapMarkers.isEmpty {
-      ContentUnavailableView(
+      CompatContentUnavailableView(
         "No places yet",
         systemImage: "map",
         description: Text(loadError ?? "Photos and videos with location data will appear here.")
       )
       .frame(maxWidth: .infinity, maxHeight: .infinity)
     } else if placeGroups.isEmpty {
-      ContentUnavailableView(
+      CompatContentUnavailableView(
         "No Matching Places",
         systemImage: "magnifyingglass",
         description: Text("Try a different city, state, or country.")

@@ -987,10 +987,10 @@ final class AppState: ObservableObject {
 
   init(
     apiClient: any ImmichAPIClient = URLSessionImmichAPIClient(),
-    webSocketService: any ImmichWebSocketServicing = ImmichWebSocketService()
+    webSocketService: (any ImmichWebSocketServicing)? = nil
   ) {
     self.apiClient = apiClient
-    self.webSocketService = webSocketService
+    self.webSocketService = webSocketService ?? ImmichWebSocketService()
     loadRecentSearches()
   }
 
@@ -2842,7 +2842,7 @@ final class AppState: ObservableObject {
         fileCreatedAt: item.fileCreatedAt,
         durationMilliseconds: durationMilliseconds,
         onProgress: { [weak self] progress in
-          Task { @MainActor in
+          Task { @MainActor [weak self] in
             self?.updateUploadRow(id: item.id, progress: progress, state: .uploading(progress: progress))
           }
         }

@@ -169,115 +169,127 @@ struct SidebarView: View {
   // MARK: - Pinned Section
 
   private var pinnedSection: some View {
-    Section(isExpanded: $sectionState.isPinnedExpanded) {
-      ForEach(appState.pinnedAlbums) { album in
-        Label(album.albumName, systemImage: "pin.fill")
-          .tag(SidebarDestination.pinnedAlbum(id: album.id))
+    Section {
+      DisclosureGroup(isExpanded: $sectionState.isPinnedExpanded) {
+        ForEach(appState.pinnedAlbums) { album in
+          Label(album.albumName, systemImage: "pin.fill")
+            .tag(SidebarDestination.pinnedAlbum(id: album.id))
+        }
+      } label: {
+        sectionHeader("Pinned", isExpanded: $sectionState.isPinnedExpanded)
       }
-    } header: {
-      sectionHeader("Pinned", isExpanded: $sectionState.isPinnedExpanded)
     }
   }
 
   // MARK: - Albums Section
 
   private var albumsSection: some View {
-    Section(isExpanded: $sectionState.isAlbumsExpanded) {
-      Label("All Albums", systemImage: "rectangle.stack")
-        .tag(SidebarDestination.allAlbums)
+    Section {
+      DisclosureGroup(isExpanded: $sectionState.isAlbumsExpanded) {
+        Label("All Albums", systemImage: "rectangle.stack")
+          .tag(SidebarDestination.allAlbums)
 
-      ForEach(appState.albums.prefix(8)) { album in
-        Label(album.albumName, systemImage: album.shared ? "rectangle.stack.person.crop" : "rectangle.stack")
-          .badge(album.assetCount)
-          .tag(SidebarDestination.album(id: album.id))
+        ForEach(appState.albums.prefix(8)) { album in
+          Label(album.albumName, systemImage: album.shared ? "rectangle.stack.person.crop" : "rectangle.stack")
+            .badge(album.assetCount)
+            .tag(SidebarDestination.album(id: album.id))
+        }
+      } label: {
+        sectionHeader("Albums", isExpanded: $sectionState.isAlbumsExpanded)
       }
-    } header: {
-      sectionHeader("Albums", isExpanded: $sectionState.isAlbumsExpanded)
     }
   }
 
   // MARK: - People and Memories
 
   private var peopleSection: some View {
-    Section(isExpanded: $sectionState.isPeopleExpanded) {
-      Label("All People", systemImage: "person.2")
-        .tag(SidebarDestination.allPeople)
+    Section {
+      DisclosureGroup(isExpanded: $sectionState.isPeopleExpanded) {
+        Label("All People", systemImage: "person.2")
+          .tag(SidebarDestination.allPeople)
 
-      ForEach(appState.people.filter { !$0.isHidden }.prefix(8)) { person in
-        Label(person.name.isEmpty ? "Unknown" : person.name, systemImage: "person.crop.circle")
-          .badge(person.assetCount)
-          .tag(SidebarDestination.person(id: person.id))
+        ForEach(appState.people.filter { !$0.isHidden }.prefix(8)) { person in
+          Label(person.name.isEmpty ? "Unknown" : person.name, systemImage: "person.crop.circle")
+            .badge(person.assetCount)
+            .tag(SidebarDestination.person(id: person.id))
+        }
+      } label: {
+        sectionHeader("People & Pets", isExpanded: $sectionState.isPeopleExpanded)
       }
-    } header: {
-      sectionHeader("People & Pets", isExpanded: $sectionState.isPeopleExpanded)
     }
   }
 
   private var memoriesSection: some View {
-    Section(isExpanded: $sectionState.isMemoriesExpanded) {
-      Label("All Memories", systemImage: "memories")
-        .tag(SidebarDestination.allMemories)
+    Section {
+      DisclosureGroup(isExpanded: $sectionState.isMemoriesExpanded) {
+        Label("All Memories", systemImage: "memories")
+          .tag(SidebarDestination.allMemories)
 
-      ForEach(appState.memories.prefix(6)) { memory in
-        Label {
-          Text(memory.title)
-            .lineLimit(1)
-        } icon: {
-          Image(systemName: "memories")
+        ForEach(appState.memories.prefix(6)) { memory in
+          Label {
+            Text(memory.title)
+              .lineLimit(1)
+          } icon: {
+            Image(systemName: "memories")
+          }
+          .tag(SidebarDestination.memory(id: memory.id))
         }
-        .tag(SidebarDestination.memory(id: memory.id))
+      } label: {
+        sectionHeader("Memories", isExpanded: $sectionState.isMemoriesExpanded)
       }
-    } header: {
-      sectionHeader("Memories", isExpanded: $sectionState.isMemoriesExpanded)
     }
   }
 
   // MARK: - Media Types Section
 
   private var mediaTypesSection: some View {
-    Section(isExpanded: $sectionState.isMediaTypesExpanded) {
-      Label("Videos", systemImage: "video")
-        .tag(SidebarDestination.videos)
+    Section {
+      DisclosureGroup(isExpanded: $sectionState.isMediaTypesExpanded) {
+        Label("Videos", systemImage: "video")
+          .tag(SidebarDestination.videos)
 
-      Label("Live Photos", systemImage: "livephoto")
-        .tag(SidebarDestination.livePhotos)
+        Label("Live Photos", systemImage: "livephoto")
+          .tag(SidebarDestination.livePhotos)
 
-      Label("Panoramas", systemImage: "pano")
-        .tag(SidebarDestination.panoramas)
+        Label("Panoramas", systemImage: "pano")
+          .tag(SidebarDestination.panoramas)
 
-      Label("Screenshots", systemImage: "camera.viewfinder")
-        .tag(SidebarDestination.screenshots)
-    } header: {
-      sectionHeader("Media Types", isExpanded: $sectionState.isMediaTypesExpanded)
+        Label("Screenshots", systemImage: "camera.viewfinder")
+          .tag(SidebarDestination.screenshots)
+      } label: {
+        sectionHeader("Media Types", isExpanded: $sectionState.isMediaTypesExpanded)
+      }
     }
   }
 
   // MARK: - Utilities Section
 
   private var utilitiesSection: some View {
-    Section(isExpanded: $sectionState.isUtilitiesExpanded) {
-      Label("Favorites", systemImage: "heart")
-        .tag(SidebarDestination.favorites)
+    Section {
+      DisclosureGroup(isExpanded: $sectionState.isUtilitiesExpanded) {
+        Label("Favorites", systemImage: "heart")
+          .tag(SidebarDestination.favorites)
 
-      Label("Imports", systemImage: "square.and.arrow.down")
-        .tag(SidebarDestination.imports)
+        Label("Imports", systemImage: "square.and.arrow.down")
+          .tag(SidebarDestination.imports)
 
-      Label("Duplicates", systemImage: "square.on.square")
-        .tag(SidebarDestination.duplicates)
+        Label("Duplicates", systemImage: "square.on.square")
+          .tag(SidebarDestination.duplicates)
 
-      // Photos shows Hidden in Utilities (View ▸ Show Hidden Photo Album).
-      Label("Hidden", systemImage: "eye.slash")
-        .tag(SidebarDestination.hidden)
+        // Photos shows Hidden in Utilities (View ▸ Show Hidden Photo Album).
+        Label("Hidden", systemImage: "eye.slash")
+          .tag(SidebarDestination.hidden)
 
-      Label {
-        Text("Recently Deleted")
-      } icon: {
-        Image(systemName: "trash")
-          .foregroundStyle(.red)
+        Label {
+          Text("Recently Deleted")
+        } icon: {
+          Image(systemName: "trash")
+            .foregroundStyle(.red)
+        }
+        .tag(SidebarDestination.recentlyDeleted)
+      } label: {
+        sectionHeader("Utilities", isExpanded: $sectionState.isUtilitiesExpanded)
       }
-      .tag(SidebarDestination.recentlyDeleted)
-    } header: {
-      sectionHeader("Utilities", isExpanded: $sectionState.isUtilitiesExpanded)
     }
   }
 

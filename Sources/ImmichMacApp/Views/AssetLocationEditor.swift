@@ -5,7 +5,7 @@ import MapKit
 struct AssetLocationEditor: View {
   @Environment(\.dismiss) private var dismiss
   @State private var selectedCoordinate: CLLocationCoordinate2D?
-  @State private var cameraPosition: MapCameraPosition
+  @State private var targetRegion: MKCoordinateRegion?
   @State private var placeQuery = ""
   @State private var placeResults: [MKMapItem] = []
   @State private var isSearchingPlaces = false
@@ -21,12 +21,12 @@ struct AssetLocationEditor: View {
     self.onSave = onSave
     _selectedCoordinate = State(initialValue: initialCoordinate)
     if let initialCoordinate {
-      _cameraPosition = State(initialValue: .region(MKCoordinateRegion(
+      _targetRegion = State(initialValue: MKCoordinateRegion(
         center: initialCoordinate,
         span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-      )))
+      ))
     } else {
-      _cameraPosition = State(initialValue: .automatic)
+      _targetRegion = State(initialValue: nil)
     }
   }
 
@@ -88,19 +88,14 @@ struct AssetLocationEditor: View {
           .frame(maxHeight: 112)
         }
 
-        MapReader { proxy in
-          Map(position: $cameraPosition) {
-            if let selectedCoordinate {
-              Marker("Selected Location", coordinate: selectedCoordinate)
-            }
-          }
-          .onTapGesture(coordinateSpace: .local) { point in
-            guard let coordinate = proxy.convert(point, from: .local) else { return }
-            selectedCoordinate = coordinate
-            errorMessage = nil
-          }
-          .accessibilityLabel("Map. Tap to choose a location.")
+        CompatSelectableMapView(
+          selectedCoordinate: $selectedCoordinate,
+          targetRegion: $targetRegion
+        )
+        .onChange(of: selectedCoordinate?.latitude) { _ in
+          errorMessage = nil
         }
+        .accessibilityLabel("Map. Tap to choose a location.")
         .frame(minHeight: 280)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
@@ -124,7 +119,7 @@ struct AssetLocationEditor: View {
       }
       .padding(16)
       .navigationTitle("Edit Location")
-      .onChange(of: placeQuery) { _, _ in
+      .onChange(of: placeQuery) { _ in
         placeResults = []
         errorMessage = nil
       }
@@ -183,9 +178,7 @@ struct AssetLocationEditor: View {
       center: coordinate,
       span: MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)
     )
-    withAnimation(.easeInOut(duration: 0.35)) {
-      cameraPosition = .region(region)
-    }
+    targetRegion = region
     placeResults = []
   }
 

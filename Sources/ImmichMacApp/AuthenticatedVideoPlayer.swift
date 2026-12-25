@@ -36,7 +36,7 @@ struct AuthenticatedVideoPlayer: View {
           .tint(.white)
       }
     }
-    .onChange(of: isPlaying) { _, playing in
+    .onChange(of: isPlaying) { playing in
       guard let player else { return }
       if playing {
         player.seek(to: .zero)

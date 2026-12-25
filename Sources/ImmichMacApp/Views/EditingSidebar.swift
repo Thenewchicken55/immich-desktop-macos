@@ -37,7 +37,7 @@ struct EditingSidebar: View {
         Spacer()
       case .failed(let message):
         Spacer()
-        ContentUnavailableView("Can’t Edit Photo", systemImage: "exclamationmark.triangle", description: Text(message))
+        CompatContentUnavailableView("Can’t Edit Photo", systemImage: "exclamationmark.triangle", description: Text(message))
         Spacer()
       case .ready, .saving:
         ScrollView {
@@ -54,7 +54,7 @@ struct EditingSidebar: View {
     }
     .frame(width: 280)
     .background(.ultraThinMaterial)
-    .onChange(of: appState.editingTab) { _, tab in
+    .onChange(of: appState.editingTab) { tab in
       pipeline.canvasTool = tab == .crop ? .crop : .none
     }
     .onAppear {

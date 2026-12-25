@@ -57,18 +57,25 @@ struct EditorCanvasView: View {
     }
     .padding(24)
     .focusable()
-    .focusEffectDisabled()
+    .focusEffectDisabledCompat()
     .focused($isFocused)
     .onAppear { isFocused = true }
     // Photos: hold M to see the original.
-    .onKeyPress("m", phases: [.down, .up]) { press in
-      pipeline.isShowingOriginal = press.phase == .down
-      return .handled
-    }
-    .onKeyPress(.escape) {
-      guard pipeline.canvasTool != .none, pipeline.canvasTool != .crop else { return .ignored }
-      pipeline.canvasTool = .none
-      return .handled
+    .onKeyDownMonitor(isActive: isFocused) { event in
+      if event.charactersIgnoringModifiers?.lowercased() == "m" {
+        if event.type == .keyDown {
+          pipeline.isShowingOriginal = true
+          return true
+        } else if event.type == .keyUp {
+          pipeline.isShowingOriginal = false
+          return true
+        }
+      } else if event.type == .keyDown && event.keyCode == 53 { // Escape
+        guard pipeline.canvasTool != .none, pipeline.canvasTool != .crop else { return false }
+        pipeline.canvasTool = .none
+        return true
+      }
+      return false
     }
   }
 

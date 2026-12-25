@@ -99,7 +99,7 @@ struct MainContentView: View {
     }
     .navigationSplitViewStyle(.balanced)
     .background(SplitViewDividerConfigurator())
-    .onChange(of: appState.sidebarSelection) { _, _ in
+    .onChange(of: appState.sidebarSelection) { _ in
       heroItemFrames = [:]
       dismissViewer()
     }
@@ -137,7 +137,7 @@ struct MainContentView: View {
     .focusedSceneObject(appState)
     .focusedSceneObject(editingPipeline)
     .focusedSceneObject(thumbnailStore)
-    .onChange(of: appState.isEditing) { _, isEditing in
+    .onChange(of: appState.isEditing) { isEditing in
       if !isEditing {
         editingPipeline.endSession()
         appState.editingSessionState = .idle
@@ -224,17 +224,17 @@ struct MainContentView: View {
       }
     }
     .coordinateSpace(name: photoHeroCoordinateSpaceName)
-    .onChange(of: appState.searchText) { _, newValue in
+    .onChange(of: appState.searchText) { newValue in
       showSearchSuggestions = newValue.isEmpty && isSearchPresented
       appState.performSearch(query: newValue)
     }
-    .onChange(of: appState.searchType) { _, _ in
+    .onChange(of: appState.searchType) { _ in
       appState.refreshSearchForCurrentFilters()
     }
-    .onChange(of: appState.searchFilters) { _, _ in
+    .onChange(of: appState.searchFilters) { _ in
       appState.refreshSearchForCurrentFilters()
     }
-    .onChange(of: isSearchPresented) { _, presented in
+    .onChange(of: isSearchPresented) { presented in
       if presented {
         appState.selectedItemID = nil
         showSearchSuggestions = appState.searchText.isEmpty
@@ -243,7 +243,7 @@ struct MainContentView: View {
         showSearchSuggestions = false
       }
     }
-    .onChange(of: appState.selectedItemID) { _, newID in
+    .onChange(of: appState.selectedItemID) { newID in
       if newID != nil && isSearchPresented {
         withAnimation(ImmichMotion.Curves.searchSpring) {
           isSearchPresented = false
@@ -251,7 +251,7 @@ struct MainContentView: View {
       }
       syncAssetInfoPanel()
     }
-    .onChange(of: appState.showInfoPopover) { _, _ in
+    .onChange(of: appState.showInfoPopover) { _ in
       syncAssetInfoPanel()
     }
     .onDisappear {

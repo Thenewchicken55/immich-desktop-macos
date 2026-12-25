@@ -19,7 +19,7 @@ enum KeychainHelperError: LocalizedError {
 
 enum KeychainHelper {
   #if DEBUG
-  nonisolated(unsafe) static var testServiceOverride: String?
+  static var testServiceOverride: String?
   #endif
 
   private enum KeychainStore {

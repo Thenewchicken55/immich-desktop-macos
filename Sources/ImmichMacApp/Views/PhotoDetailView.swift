@@ -68,7 +68,7 @@ struct PhotoDetailView: View {
             containerSize = geometry.size
             containerWidth = geometry.size.width
           }
-          .onChange(of: geometry.size) { _, newSize in
+          .onChange(of: geometry.size) { newSize in
             containerSize = newSize
             containerWidth = newSize.width
             clampImagePanIfNeeded()
@@ -107,7 +107,7 @@ struct PhotoDetailView: View {
         panDriver.stop()
         liveBadgeCollapseTask?.cancel()
       }
-      .onChange(of: item.id) { _, newID in
+      .onChange(of: item.id) { newID in
         image = initialDisplayImage
           ?? thumbnailStore.cachedImage(for: item, context: appState.thumbnailContext)
         currentItemID = newID
@@ -115,7 +115,7 @@ struct PhotoDetailView: View {
         resetImageViewState()
         onDismissPresentationChanged(.identity)
       }
-      .onChange(of: appState.isEditing) { _, isEditing in
+      .onChange(of: appState.isEditing) { isEditing in
         guard isEditing else { return }
         dragOffset = .zero
         dismissProgress = 0

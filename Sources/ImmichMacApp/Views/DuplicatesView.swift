@@ -15,7 +15,7 @@ struct DuplicatesView: View {
   var body: some View {
     Group {
       if appState.duplicateGroups.isEmpty {
-        ContentUnavailableView(
+        CompatContentUnavailableView(
           appState.isLoadingDuplicates ? "Looking for Duplicates…" : "No Duplicates",
           systemImage: "square.on.square",
           description: Text("Duplicate photos and videos found by Immich appear here.")

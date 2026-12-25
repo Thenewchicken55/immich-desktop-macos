@@ -161,7 +161,7 @@ struct MemoryPlaybackView: View {
         advance(by: 1)
       }
     }
-    .onChange(of: items.map(\.id)) { _, _ in
+    .onChange(of: items.map(\.id)) { _ in
       sequence.reset()
     }
   }

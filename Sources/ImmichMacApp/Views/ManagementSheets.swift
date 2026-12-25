@@ -555,7 +555,7 @@ struct AdminUsersSheet: View {
         Spacer()
         Toggle("Include Deleted", isOn: $includeDeleted)
           .toggleStyle(.switch)
-          .onChange(of: includeDeleted) { _, _ in
+          .onChange(of: includeDeleted) { _ in
             Task { await refresh() }
           }
         Button("Done") {
