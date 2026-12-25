@@ -23,7 +23,7 @@ Major gaps remain: Smart Albums; people/pet review, rename, and merge; Memory so
 
 ## Highlights
 
-- Native SwiftUI app targeting macOS 14 and newer.
+- Native SwiftUI app targeting macOS 13 (Ventura) and newer (backported from macOS 14+).
 - Immich server verification plus password, API key, and OAuth sign-in paths.
 - Keychain-backed credential storage for access tokens and API keys.
 - Photos-style library browsing with timeline buckets, month/year sections, grid zoom, keyboard navigation, multi-select, context menus, and hero-style viewer transitions.
@@ -38,8 +38,8 @@ Major gaps remain: Smart Albums; people/pet review, rename, and merge; Memory so
 
 ## Requirements
 
-- macOS 14 or newer.
-- Xcode 16 or a Swift 6 toolchain available on `PATH`.
+- macOS 13 (Ventura) or newer.
+- Xcode 15.2+ or a Swift 5.9+ toolchain available on `PATH`.
 - A reachable Immich server.
 - An Immich account, API key, or OAuth configuration supported by your server.
 
@@ -50,7 +50,7 @@ For the packaged `.app` build script, macOS command line tools must also provide
 Clone the repository and run the app directly with SwiftPM:
 
 ```bash
-git clone https://github.com/JagravNaik/immich-desktop-macos.git
+git clone -b macos-13-backport https://github.com/Thenewchicken55/immich-desktop-macos.git
 cd immich-desktop-macos
 swift run ImmichMacApp
 ```
